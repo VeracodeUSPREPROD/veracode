@@ -105,8 +105,8 @@ jobs:
       - id: run-fix-sca
         uses: veracode/veracode-fix-for-sca@v0.1.9
         env:
-          VERACODE_API_KEY_ID: '${{ secrets.VERACODE_API_ID_QA }}'
-          VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_API_KEY_QA }}'
+          VERACODE_API_KEY_ID: '${{ secrets.VERACODE_PREPROD_API_ID }}'
+          VERACODE_API_KEY_SECRET: '${{ secrets.VERACODE_PREPROD_API_KEY }}'
           CLI_PATH: ${{ runner.os == 'Windows' && steps.cli-setup-windows.outputs.cli-path || steps.cli-setup-unix.outputs.cli-path }}
           FIX_SCA_BACKEND_URL: 'api-agora-stage-103.stage.veracode.io'
         with:
